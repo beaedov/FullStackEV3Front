@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
+import { useCarrito } from "@/lib/CarritoContext";
+import { formatearPrecio } from "@/data/datos";
 
 type Enlace = { href: string; texto: string };
 
@@ -32,6 +34,7 @@ export default function Navbar() {
     const rutaActual = usePathname();
     const router = useRouter();
     const { sesion, cargando, cerrarSesion } = useAuth();
+    const { total } = useCarrito();
 
     const rol = sesion?.rol;
 
@@ -83,7 +86,7 @@ export default function Navbar() {
                         {/* carrito: todos menos el vendedor */}
                         {rol !== "VENDEDOR" && (
                             <Link className="btn btn-success" href="/carrito" onClick={() => setAbierto(false)}>
-                                <i className="bi bi-cart3 me-1"></i> Carrito $0
+                                <i className="bi bi-cart3 me-1"></i> Carrito {formatearPrecio(total)}
                             </Link>
                         )}
 

@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/lib/AuthContext";
+import { CarritoProvider } from "@/lib/CarritoContext";
 
 export const metadata: Metadata = {
     title: "Radiadores del Puerto",
@@ -16,9 +17,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <html lang="es">
         <body className="d-flex flex-column min-vh-100 bg-light">
         <AuthProvider>
-            <Navbar />
-            <main className="flex-grow-1">{children}</main>
-            <Footer />
+            <CarritoProvider>
+                <Navbar />
+                <main className="flex-grow-1">{children}</main>
+                <Footer />
+            </CarritoProvider>
         </AuthProvider>
         </body>
         </html>

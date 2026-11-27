@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatearPrecio } from "@/data/datos";
 import { api } from "@/lib/api";
+import BotonAgregar from "@/components/BotonAgregar";
 import type { Producto } from "@/components/TarjetaProducto";
 
 export const instant = false;
@@ -52,9 +53,7 @@ export default async function DetalleProducto({ params }: PageProps<"/productos/
             <p>{producto.descripcion}</p>
             <p className="text-success">Disponible: {producto.stock} unidades</p>
 
-            <button className="btn btn-success btn-lg">
-              <i className="bi bi-cart-plus me-2"></i>Añadir al carrito
-            </button>
+              <BotonAgregar producto={producto} />
           </div>
         </div>
       </div>
