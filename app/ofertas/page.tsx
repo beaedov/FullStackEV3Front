@@ -1,10 +1,11 @@
-import TarjetaProducto from "@/components/TarjetaProducto";
-import { productos } from "@/data/datos";
+import TarjetaProducto, { type Producto } from "@/components/TarjetaProducto";
+import { api } from "@/lib/api";
 
-// Solo los productos que tienen precio de oferta
-const ofertas = productos.filter((producto) => producto.precioOferta !== null);
+export default async function Ofertas() {
+  // pedir productos al backend y dejar solo los que tienen oferta
+  const productos = await api<Producto[]>("/productos", { cache: "no-store" });
+  const ofertas = productos.filter((p) => p.precioOferta !== null);
 
-export default function Ofertas() {
   return (
     <div className="container py-5">
       <h1 className="h2">
